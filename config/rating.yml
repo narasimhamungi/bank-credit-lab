@@ -1,0 +1,70 @@
+# CAMELS-style scoring from public Call Report data (FDIC BankFind /financials).
+# Scored: Capital, Asset quality, Earnings, Liquidity. Management and
+# Sensitivity to market risk need supervisory information and are not scored.
+#
+# Each metric maps to 1 (strong) .. 5 (weak) through four thresholds. The
+# prompt-corrective-action levels are regulatory; every other threshold is this
+# project's assumption and is labelled as such in the memo.
+
+fields:
+  # Logical name -> FDIC field code. Codes marked "check" were not confirmed in
+  # FDIC's field definitions when this was built: `bankcredit check-fields`
+  # requests them live and reports any the API does not return.
+  assets: ASSET
+  deposits: DEP
+  equity: EQ
+  net_loans: LNLSNET
+  roa: ROA
+  roe: ROE
+  nim: NIMY
+  tier1_leverage: RBC1AAJ
+  cet1_ratio: IDT1CER            # check
+  efficiency: EEFFR              # check
+  noncurrent_assets: NAASSET
+  past_due_30_89: P3ASSET
+  charge_offs: DRLNLS
+  recoveries: CRLNLS
+  allowance: LNATRES
+  construction_loans: LNRECONS
+  brokered: BRO
+  uninsured: DEPUNINS
+  cash: CHBAL
+
+metrics:
+  tier1_leverage:     {component: C, direction: higher, thresholds: [10.0, 8.0, 6.5, 5.0], label: "Tier 1 leverage ratio (%)", note: "5% = well capitalised (prompt corrective action)"}
+  cet1_ratio:         {component: C, direction: higher, thresholds: [13.0, 11.0, 9.0, 6.5], label: "CET1 ratio (%)", note: "6.5% = well capitalised (prompt corrective action)"}
+  equity_to_assets:   {component: C, direction: higher, thresholds: [12.0, 10.0, 8.0, 6.0], label: "Equity / assets (%)"}
+  noncurrent_assets:  {component: A, direction: lower, thresholds: [0.3, 0.6, 1.0, 2.0], label: "Noncurrent assets / assets (%)"}
+  past_due_30_89:     {component: A, direction: lower, thresholds: [0.2, 0.4, 0.7, 1.2], label: "Loans 30-89 days past due / assets (%)"}
+  net_charge_offs:    {component: A, direction: lower, thresholds: [0.25, 0.5, 1.0, 2.0], label: "Net charge-offs / loans, annualised (%)"}
+  construction_to_equity: {component: A, direction: lower, thresholds: [25.0, 50.0, 75.0, 100.0], label: "Construction & land loans / equity (%)", note: "100% of capital is the supervisory CRE concentration screen"}
+  allowance_to_loans: {component: A, direction: higher, thresholds: [1.75, 1.4, 1.1, 0.8], label: "Allowance / loans (%)"}
+  roa:                {component: E, direction: higher, thresholds: [1.3, 1.0, 0.7, 0.3], label: "ROA (%)"}
+  nim:                {component: E, direction: higher, thresholds: [3.5, 3.0, 2.5, 2.0], label: "Net interest margin (%)"}
+  efficiency:         {component: E, direction: lower, thresholds: [50.0, 57.0, 65.0, 75.0], label: "Efficiency ratio (%)"}
+  loans_to_deposits:  {component: L, direction: lower, thresholds: [70.0, 80.0, 90.0, 100.0], label: "Net loans / deposits (%)"}
+  uninsured_deposits: {component: L, direction: lower, thresholds: [30.0, 40.0, 50.0, 60.0], label: "Uninsured deposits / deposits (%)"}
+  brokered_deposits:  {component: L, direction: lower, thresholds: [2.0, 5.0, 10.0, 15.0], label: "Brokered deposits / deposits (%)"}
+  cash_to_assets:     {component: L, direction: higher, thresholds: [10.0, 7.0, 5.0, 3.0], label: "Cash and balances due / assets (%)"}
+
+weights: {C: 0.30, A: 0.30, E: 0.20, L: 0.20}
+
+# Composite score (1 best .. 5 worst) to letter grade: the first bound the
+# score is at or below. The bands are this project's calibration.
+grades: [[1.75, A], [2.25, B], [2.75, C], [3.25, D], [3.75, E], [5.0, F]]
+
+outlook:
+  quarters: 4          # compare the composite with this many quarters earlier
+  threshold: 0.25      # a move larger than this changes the outlook
+  break_asset_change: 0.10   # a quarter-on-quarter asset move beyond this inside the window is flagged (acquisition?)
+
+limits:
+  # ILLUSTRATIVE limit tiers (an assumption of this project, not any bank's
+  # policy): limit = min(share of the counterparty's equity capital, cap).
+  A: {pct_equity: 0.100, cap_musd: 500, tenor_years: 5}
+  B: {pct_equity: 0.075, cap_musd: 300, tenor_years: 3}
+  C: {pct_equity: 0.050, cap_musd: 150, tenor_years: 2}
+  D: {pct_equity: 0.025, cap_musd: 50, tenor_years: 1}
+  E: {pct_equity: 0.010, cap_musd: 10, tenor_years: 0.5}
+  F: {pct_equity: 0.0, cap_musd: 0, tenor_years: 0}
+  negative_outlook_notch: 1   # a negative outlook moves the limit down one tier

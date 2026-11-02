@@ -1,0 +1,22 @@
+# Banks to analyse. `bankcredit snapshot` resolves each name to its FDIC
+# certificate number (CERT) through the BankFind institutions search and
+# checks it against any CERT given here; mismatches are reported, not guessed. A name that matches
+# several institutions needs a CERT: "Citizens Bank" alone matches nine, and the largest is First-Citizens.
+memo_bank: Western Alliance Bank   # the bank the two-page memo is written for
+quarters: 8                        # quarters of history per bank
+banks:
+  - {name: "JPMorgan Chase Bank", cert: 628}
+  - {name: "Bank of America", cert: 3510}
+  - {name: "Wells Fargo Bank", cert: 3511}
+  - {name: "Citibank", cert: 7213}
+  - {name: "U.S. Bank", cert: 6548}
+  - {name: "PNC Bank", cert: 6384}
+  - {name: "Truist Bank", cert: 9846}
+  - {name: "Goldman Sachs Bank USA", cert: 33124}
+  - {name: "Capital One", cert: 4297}
+  - {name: "Citizens Bank", cert: 57957}
+  - {name: "Fifth Third Bank", cert: 6672}
+  - {name: "KeyBank", cert: 17534}
+  - {name: "Huntington National Bank", cert: 6560}
+  - {name: "Western Alliance Bank", cert: 57512}
+  - {name: "East West Bank", cert: 31628}

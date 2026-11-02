@@ -1,0 +1,16 @@
+{
+ "memo_bank": "Western Alliance Bank",
+ "cert": 57512,
+ "grade": "C",
+ "outlook": "Stable",
+ "composite": 2.533333333333333,
+ "limit_musd": 150,
+ "tenor_years": 2,
+ "banks": 15,
+ "grades": {
+  "B": 12,
+  "C": 2,
+  "A": 1
+ },
+ "synthetic": false
+}

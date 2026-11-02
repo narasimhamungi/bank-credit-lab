@@ -1,0 +1,31 @@
+{
+ "as_of": "2026-11-01",
+ "synthetic": false,
+ "source": "FDIC BankFind API (api.fdic.gov/banks): /institutions, /financials",
+ "fields": [
+  "ASSET",
+  "DEP",
+  "EQ",
+  "LNLSNET",
+  "ROA",
+  "ROE",
+  "NIMY",
+  "RBC1AAJ",
+  "IDT1CER",
+  "EEFFR",
+  "NAASSET",
+  "P3ASSET",
+  "DRLNLS",
+  "CRLNLS",
+  "LNATRES",
+  "LNRECONS",
+  "BRO",
+  "DEPUNINS",
+  "CHBAL"
+ ],
+ "missing_fields": [],
+ "problems": [
+  "Citizens Bank: name search's largest match is CERT 11063 (First-Citizens Bank & Trust Company); configured CERT 57957 kept"
+ ],
+ "sha256": "6994d9db57efed546f9fa23fe7b879a8893534fed5e1160010d565c5b44d4396"
+}

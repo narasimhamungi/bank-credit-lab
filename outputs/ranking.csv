@@ -1,0 +1,16 @@
+cert,bank,repdte,assets_musd,equity_musd,composite,grade,outlook,coverage,score_C,score_A,score_E,score_L,limit_tier,limit_musd,tenor_years,limit_basis,break_flag
+4297,"Capital One, National Association",2026-06-30,662157.0,98721.0,1.7466666666666666,A,Positive,1.0,1.0,2.6,1.3333333333333333,2.0,A,500,5,"tier cap $500m (below 10.0% of equity, $9,872m)",
+31628,East West Bank,2026-06-30,84318.631,8311.609,1.8866666666666667,B,Stable,1.0,2.0,1.4,1.3333333333333333,3.0,B,300,3,"tier cap $300m (below 7.5% of equity, $623m)",
+7213,"Citibank, National Association",2026-06-30,1976180.0,171296.0,1.9300000000000002,B,Stable,1.0,2.3333333333333335,1.6,2.0,1.75,B,300,3,"tier cap $300m (below 7.5% of equity, $12,847m)",
+628,"JPMorgan Chase Bank, National Association",2026-06-30,4091315.0,341580.0,1.9300000000000002,B,Stable,1.0,2.3333333333333335,1.6,2.0,1.75,B,300,3,"tier cap $300m (below 7.5% of equity, $25,618m)",
+6672,"Fifth Third Bank, National Association",2026-06-30,299177.0,37673.0,1.9733333333333334,B,Negative,1.0,1.6666666666666667,1.8,2.6666666666666665,2.0,C,150,2,"tier cap $150m (below 5.0% of equity, $1,884m)",assets +39% in 2026-03-31
+6384,"PNC Bank, National Association",2026-06-30,609771.726,63179.108,1.98,B,Stable,1.0,2.0,1.6,2.0,2.5,B,300,3,"tier cap $300m (below 7.5% of equity, $4,738m)",
+6560,The Huntington National Bank,2026-06-30,283073.605,33284.616,2.04,B,Stable,1.0,2.0,1.8,2.0,2.5,B,300,3,"tier cap $300m (below 7.5% of equity, $2,496m)",assets +27% in 2026-03-31
+3511,"Wells Fargo Bank, National Association",2026-06-30,1907928.0,169518.0,2.0833333333333335,B,Stable,1.0,2.3333333333333335,2.0,1.6666666666666667,2.25,B,300,3,"tier cap $300m (below 7.5% of equity, $12,714m)",
+17534,KeyBank National Association,2026-06-30,188555.486,18727.875,2.0900000000000003,B,Stable,1.0,2.3333333333333335,1.8,2.0,2.25,B,300,3,"tier cap $300m (below 7.5% of equity, $1,405m)",
+9846,Truist Bank,2026-06-30,548346.0,62971.0,2.1,B,Stable,1.0,2.0,2.0,2.0,2.5,B,300,3,"tier cap $300m (below 7.5% of equity, $4,723m)",
+6548,U.S. Bank National Association,2026-06-30,705554.946,68833.913,2.1966666666666668,B,Stable,1.0,2.3333333333333335,1.6,2.3333333333333335,2.75,B,300,3,"tier cap $300m (below 7.5% of equity, $5,163m)",
+3510,"Bank of America, National Association",2026-06-30,2654645.0,240789.0,2.2066666666666666,B,Stable,1.0,2.6666666666666665,1.8,2.3333333333333335,2.0,B,300,3,"tier cap $300m (below 7.5% of equity, $18,059m)",
+57957,"Citizens Bank, National Association",2026-06-30,232517.438,26478.553,2.2333333333333334,B,Stable,1.0,2.0,2.0,2.6666666666666665,2.5,B,300,3,"tier cap $300m (below 7.5% of equity, $1,986m)",
+33124,Goldman Sachs Bank USA,2026-06-30,758788.0,60184.0,2.433333333333333,C,Negative,1.0,2.6666666666666665,2.0,2.6666666666666665,2.5,D,50,1,"tier cap $50m (below 2.5% of equity, $1,505m)",assets +17% in 2026-03-31
+57512,Western Alliance Bank,2026-06-30,98568.765,7932.402,2.533333333333333,C,Stable,1.0,2.3333333333333335,3.0,1.6666666666666667,3.0,C,150,2,"tier cap $150m (below 5.0% of equity, $397m)",
