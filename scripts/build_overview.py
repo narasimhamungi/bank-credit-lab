@@ -106,7 +106,9 @@ def build() -> None:
              "Score 1-5 per ratio\nweighted composite", "Grade A-F\noutlook from\n4-quarter change",
              "Exposure limit\nand tenor", "Two-page\ncredit memo"]
     ax = box(fig, M, 32, W - 2 * M, 17)
-    ax.set_xlim(0, len(steps)); ax.set_ylim(0, 1); ax.axis("off")
+    ax.set_xlim(0, len(steps))
+    ax.set_ylim(0, 1)
+    ax.axis("off")
     for i, s in enumerate(steps):
         ax.add_patch(FancyBboxPatch((i + 0.06, 0.06), 0.80, 0.88, boxstyle="round,pad=0,rounding_size=0.06",
                                     fc="#eef5fd", ec="#b6d5f8", lw=0.6))
@@ -122,7 +124,8 @@ def build() -> None:
              (f"${summary['limit_musd']:,}m / {summary['tenor_years']}y", f"proposed limit for {memo_name}\n(grade {summary['grade']}, {summary['outlook']} outlook)")]
     tw = (W - 2 * M - 3 * 4) / 4
     for i, (v, lab) in enumerate(tiles):
-        t = box(fig, M + i * (tw + 4), 54, tw, 19); t.axis("off")
+        t = box(fig, M + i * (tw + 4), 54, tw, 19)
+        t.axis("off")
         t.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.05", fc="#f9f9f9",
                                    ec=GRID, lw=0.6, transform=t.transAxes))
         t.text(0.07, 0.70, v, fontsize=13, weight="bold", va="center", transform=t.transAxes)
@@ -148,8 +151,10 @@ def build() -> None:
         note = f"{r['composite']:.2f}" + ("  Negative outlook" if r["outlook"] == "Negative" else "")
         a1.text(r["composite"] + 0.02, yi, note, va="center", fontsize=6.4, color=INK2)
     a1.set_yticks(y, [short(b_) for b_ in rank["bank"]], fontsize=6.8)
-    a1.set_xlim(lo, hi); a1.set_ylim(-0.7, n + 0.6)
-    a1.tick_params(axis="y", length=0); a1.tick_params(axis="x", labelsize=6.6)
+    a1.set_xlim(lo, hi)
+    a1.set_ylim(-0.7, n + 0.6)
+    a1.tick_params(axis="y", length=0)
+    a1.tick_params(axis="x", labelsize=6.6)
     for s in ("top", "right", "left"):
         a1.spines[s].set_visible(False)
 
@@ -162,9 +167,12 @@ def build() -> None:
     for i, v in zip(range(len(scen))[::-1], vals):
         a2.text(v + 0.3, i, str(v), va="center", fontsize=7)
     a2.set_yticks(range(len(scen))[::-1], labels, fontsize=6.6)
-    a2.set_xlim(0, n + 1.5); a2.set_xticks([0, 5, 10, 15])
-    a2.tick_params(axis="y", length=0); a2.tick_params(axis="x", labelsize=6.4)
-    a2.xaxis.grid(True, color=GRID, lw=0.6); a2.set_axisbelow(True)
+    a2.set_xlim(0, n + 1.5)
+    a2.set_xticks([0, 5, 10, 15])
+    a2.tick_params(axis="y", length=0)
+    a2.tick_params(axis="x", labelsize=6.4)
+    a2.xaxis.grid(True, color=GRID, lw=0.6)
+    a2.set_axisbelow(True)
     for s in ("top", "right", "left"):
         a2.spines[s].set_visible(False)
 
@@ -181,9 +189,12 @@ def build() -> None:
         a3.text(memo[col] + 0.06, yi + 0.18, f"{memo[col]:.2f}", va="center", fontsize=6.3)
         a3.text(others[col].median() + 0.06, yi - 0.18, f"{others[col].median():.2f}", va="center", fontsize=6.3)
     a3.set_yticks(yy, [c[1] for c in comps], fontsize=6.6)
-    a3.set_xlim(0, 5); a3.set_xticks([1, 2, 3, 4, 5])
-    a3.tick_params(axis="y", length=0); a3.tick_params(axis="x", labelsize=6.4)
-    a3.xaxis.grid(True, color=GRID, lw=0.6); a3.set_axisbelow(True)
+    a3.set_xlim(0, 5)
+    a3.set_xticks([1, 2, 3, 4, 5])
+    a3.tick_params(axis="y", length=0)
+    a3.tick_params(axis="x", labelsize=6.4)
+    a3.xaxis.grid(True, color=GRID, lw=0.6)
+    a3.set_axisbelow(True)
     for s in ("top", "right", "left"):
         a3.spines[s].set_visible(False)
     a3.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=ORANGE), plt.Rectangle((0, 0), 1, 1, color=BLUE)],
