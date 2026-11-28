@@ -1,0 +1,16 @@
+cert,bank,grade,composite,thresholds 10% tighter,thresholds 10% looser,grade bands 0.10 tighter,grade bands 0.10 looser,stable
+4297,"Capital One, National Association",A,1.7466666666666666,B,A,B,A,False
+31628,East West Bank,B,1.8866666666666667,B,A,B,B,False
+7213,"Citibank, National Association",B,1.9300000000000002,C,A,B,B,False
+628,"JPMorgan Chase Bank, National Association",B,1.9300000000000002,B,A,B,B,False
+6672,"Fifth Third Bank, National Association",B,1.9733333333333334,C,A,B,B,False
+6384,"PNC Bank, National Association",B,1.98,C,B,B,B,False
+6560,The Huntington National Bank,B,2.04,C,A,B,B,False
+3511,"Wells Fargo Bank, National Association",B,2.0833333333333335,C,A,B,B,False
+17534,KeyBank National Association,B,2.0900000000000003,C,A,B,B,False
+9846,Truist Bank,B,2.1,C,A,B,B,False
+6548,U.S. Bank National Association,B,2.1966666666666668,C,A,C,B,False
+3510,"Bank of America, National Association",B,2.2066666666666666,C,B,C,B,False
+57957,"Citizens Bank, National Association",B,2.2333333333333334,C,A,C,B,False
+33124,Goldman Sachs Bank USA,C,2.433333333333333,C,B,C,C,False
+57512,Western Alliance Bank,C,2.533333333333333,D,C,C,C,False

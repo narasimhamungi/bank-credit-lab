@@ -22,6 +22,30 @@ Source: FDIC BankFind API (api.fdic.gov/banks): /institutions, /financials. Snap
 
 Flag: total assets moved by more than 10% in one quarter inside the outlook window, so the four-quarter change compares two different balance sheets (an acquisition is the usual cause). Read that bank's outlook with care.
 
+## How much of the grading is the calibration
+
+Banks keeping their grade out of 15: 3 under thresholds 10% tighter, 4 under thresholds 10% looser, 11 under grade bands 0.10 tighter, 15 under grade bands 0.10 looser; 0 keep it in all four. Thresholds move every metric together, grade bands move the composite cut-offs.
+
+Rank correlation of the composite with the base case: thresholds 10% tighter 0.88; thresholds 10% looser 0.38.
+
+| Bank | Grade | Composite | thresholds 10% tighter | thresholds 10% looser | grade bands 0.10 tighter | grade bands 0.10 looser |
+|---|---|---|---|---|---|---|
+| Capital One, National Association | A | 1.75 | B | A | B | A |
+| East West Bank | B | 1.89 | B | A | B | B |
+| Citibank, National Association | B | 1.93 | C | A | B | B |
+| JPMorgan Chase Bank, National Association | B | 1.93 | B | A | B | B |
+| Fifth Third Bank, National Association | B | 1.97 | C | A | B | B |
+| PNC Bank, National Association | B | 1.98 | C | B | B | B |
+| The Huntington National Bank | B | 2.04 | C | A | B | B |
+| Wells Fargo Bank, National Association | B | 2.08 | C | A | B | B |
+| KeyBank National Association | B | 2.09 | C | A | B | B |
+| Truist Bank | B | 2.10 | C | A | B | B |
+| U.S. Bank National Association | B | 2.20 | C | A | C | B |
+| Bank of America, National Association | B | 2.21 | C | B | C | B |
+| Citizens Bank, National Association | B | 2.23 | C | A | C | B |
+| Goldman Sachs Bank USA | C | 2.43 | C | B | C | C |
+| Western Alliance Bank | C | 2.53 | D | C | C | C |
+
 ## Snapshot notes
 
 - Citizens Bank: name search's largest match is CERT 11063 (First-Citizens Bank & Trust Company); configured CERT 57957 kept
